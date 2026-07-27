@@ -361,7 +361,6 @@ void Plane::update_loiter_update_nav(uint16_t radius)
 
 void Plane::update_loiter(uint16_t radius)
 {
-    loiter.using_wp_loiter_radius = (radius <= 1);
     if (radius <= 1) {
         // if radius is <=1 then use the general loiter radius. if it's small, use default
         radius = (abs(aparm.loiter_radius) <= 1) ? LOITER_RADIUS_DEFAULT : abs(aparm.loiter_radius);
@@ -393,11 +392,6 @@ void Plane::update_loiter(uint16_t radius)
 #endif
         }
     }
-}
-
-bool Plane::using_wp_loiter_radius() const
-{
-    return loiter.using_wp_loiter_radius;
 }
 
 /*
