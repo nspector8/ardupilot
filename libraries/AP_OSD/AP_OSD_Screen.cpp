@@ -1045,6 +1045,22 @@ const AP_Param::GroupInfo AP_OSD_Screen::var_info[] = {
 	AP_SUBGROUPINFO(rrpm, "RPM", 62, AP_OSD_Screen, AP_OSD_Setting),
 #endif
 
+    // @Param: LOITRAD_EN
+    // @DisplayName: LOITRAD_EN
+    // @Description: Displays loiter radius
+    // @Values: 0:Disabled,1:Enabled
+
+    // @Param: LOITRAD_X
+    // @DisplayName: LOITRAD_X
+    // @Description: Horizontal position on screen
+    // @Range: 0 59
+
+    // @Param: LOITRAD_Y
+    // @DisplayName: LOITRAD_Y
+    // @Description: Vertical position on screen
+    // @Range: 0 21
+    AP_SUBGROUPINFO(loiter_radius, "LOITRAD", 63, AP_OSD_Screen, AP_OSD_Setting),
+
     AP_GROUPEND
 };
 
@@ -2273,6 +2289,21 @@ void AP_OSD_Screen::draw_waypoint(uint8_t x, uint8_t y)
     draw_distance(x+4, y, osd->nav_info.wp_distance);
 }
 
+void AP_OSD_Screen::draw_loiter_radius(uint8_t x, uint8_t y)
+{
+    enum ap_var_type ptype;
+    AP_Int16 *loiter_rad =
+        (AP_Int16 *)AP_Param::find("WP_LOITER_RAD", &ptype);
+
+    int radius_ft = 0;
+
+    if (loiter_rad != nullptr) {
+        radius_ft = (int)(fabsf((float)loiter_rad->get()) * 3.28084f);
+    }
+
+    backend->write(x, y, false, "R:%03d", radius_ft);
+}
+
 void AP_OSD_Screen::draw_xtrack_error(uint8_t x, uint8_t y)
 {
     backend->write(x, y, false, "%c", SYMBOL(SYM_XERR));
@@ -2578,6 +2609,7 @@ void AP_OSD_Screen::draw(void)
     DRAW_SETTING(rngf);
 #endif
     DRAW_SETTING(waypoint);
+    DRAW_SETTING(loiter_radius);
     DRAW_SETTING(xtrack_error);
     DRAW_SETTING(bat_volt);
     DRAW_SETTING(bat2_vlt);

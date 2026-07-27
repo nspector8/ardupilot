@@ -216,6 +216,7 @@ private:
 #endif
     AP_OSD_Setting hdop;
     AP_OSD_Setting waypoint;
+    AP_OSD_Setting loiter_radius;
     AP_OSD_Setting xtrack_error;
     AP_OSD_Setting dist{false,22,11};
     AP_OSD_Setting stat{false,0,0};
@@ -318,6 +319,7 @@ private:
 #endif
     void draw_hdop(uint8_t x, uint8_t y);
     void draw_waypoint(uint8_t x, uint8_t y);
+    void draw_loiter_radius(uint8_t x, uint8_t y);
     void draw_xtrack_error(uint8_t x, uint8_t y);
     void draw_dist(uint8_t x, uint8_t y);
     void draw_stat(uint8_t x, uint8_t y);
