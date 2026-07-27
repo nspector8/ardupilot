@@ -43,6 +43,7 @@
 #include <AP_Terrain/AP_Terrain.h>
 #include <AP_RangeFinder/AP_RangeFinder.h>
 #include <AP_Vehicle/AP_Vehicle.h>
+#include "../../ArduPlane/Plane.h"
 #include <AP_RPM/AP_RPM.h>
 #include <AP_MSP/AP_MSP.h>
 #if APM_BUILD_TYPE(APM_BUILD_Rover)
@@ -2301,7 +2302,11 @@ void AP_OSD_Screen::draw_loiter_radius(uint8_t x, uint8_t y)
         radius_ft = (int)(fabsf((float)loiter_rad->get()) * 3.28084f);
     }
 
-    backend->write(x, y, false, "R:%03d", radius_ft);
+    if (plane.using_wp_loiter_radius()) {
+        backend->write(x, y, false, "R:%03d.", radius_ft);
+    } else {
+        backend->write(x, y, false, "R:%03d", radius_ft);
+    }
 }
 
 void AP_OSD_Screen::draw_xtrack_error(uint8_t x, uint8_t y)

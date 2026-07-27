@@ -744,6 +744,9 @@ private:
 
         // current value of loiter radius in metres used by the controller
         float radius;
+
+        // true when update_loiter() is using WP_LOITER_RAD
+        bool using_wp_loiter_radius;
     } loiter;
 
     // Conditional command
@@ -1313,6 +1316,8 @@ private:
     int32_t tecs_target_alt_cm;
 
 public:
+
+    bool using_wp_loiter_radius() const;
     void failsafe_check(void);
     bool is_landing() const override;
     bool is_taking_off() const override;
