@@ -2299,10 +2299,10 @@ void AP_OSD_Screen::draw_loiter_radius(uint8_t x, uint8_t y)
     int radius_ft = 0;
 
     if (loiter_rad != nullptr) {
-        radius_ft = (int)(fabsf((float)loiter_rad->get()) * 3.28084f);
+        radius_ft = (int)((float)loiter_rad->get() * 3.28084f);
     }
 
-    backend->write(x, y, false, "R:%03d", radius_ft);
+    backend->write(x, y, false, "R:%d", radius_ft);
 }
 
 void AP_OSD_Screen::draw_xtrack_error(uint8_t x, uint8_t y)

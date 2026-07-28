@@ -744,7 +744,6 @@ private:
 
         // current value of loiter radius in metres used by the controller
         float radius;
-
     } loiter;
 
     // Conditional command
@@ -1314,7 +1313,6 @@ private:
     int32_t tecs_target_alt_cm;
 
 public:
-
     void failsafe_check(void);
     bool is_landing() const override;
     bool is_taking_off() const override;
